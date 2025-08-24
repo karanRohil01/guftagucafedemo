@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guftagu Cafe | A Space for Conversation & Coffee</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* --- Modern Color Palette & Design Variables --- */
+        :root {
+            --primary-terracotta: #A0522D; 
+            --accent-saffron: #FFBF00;
+            --light-bg: #FBF7F0;
+            --secondary-bg: #FFFFFF;
+            --text-dark: #3B2F2F;
+            --text-muted-dark: #7d6e6e;
+            --border-radius-soft: 16px;
+            --shadow-soft: 0 8px 30px rgba(59, 47, 47, 0.1);
+            --shadow-light: 0 4px 15px rgba(59, 47, 47, 0.05);
+        }
+
+        html, body { 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        body { 
+            font-family: 'Nunito Sans', sans-serif; 
+            background-color: var(--light-bg); 
+            color: var(--text-dark);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='none' fill-rule='evenodd'%3e%3cg fill='%239C92AC' fill-opacity='0.04'%3e%3cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e");
+        }
+        h1, h2, h3, h4, h5, h6, .navbar-brand { 
+            font-family: 'Poppins', sans-serif; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+        }
+        .section-padding { padding: 100px 0; }
+        .section-title { margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; color: var(--text-dark); }
+        p.subtitle { color: var(--primary-terracotta); font-family: 'Poppins', serif; font-weight: 600; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;}
+
+        /* --- Modern Buttons --- */
+        .btn-custom-saffron { background-color: var(--accent-saffron); border-color: var(--accent-saffron); color: var(--text-dark); padding: 14px 32px; font-weight: 600; text-transform: uppercase; font-family: 'Nunito Sans', sans-serif; letter-spacing: 1px; border-radius: 8px; transition: all 0.4s ease; box-shadow: 0 4px 15px rgba(255, 191, 0, 0.2); }
+        .btn-custom-saffron:hover { background-color: #e6ac00; border-color: #e6ac00; color: #000; transform: translateY(-4px); box-shadow: 0 8px 25px rgba(255, 191, 0, 0.3); }
+
+        /* --- Navbar Styling --- */
+        .navbar { transition: all 0.4s ease; background-color: rgba(251, 247, 240, 0.85); backdrop-filter: blur(10px); }
+        .navbar.scrolled { box-shadow: var(--shadow-soft); }
+        .navbar-light .navbar-nav .nav-link { color: #5a4f4f; font-weight: 600; position: relative; padding: 8px 0; margin: 0 15px; }
+        .navbar-light .navbar-nav .nav-link:after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background-color: var(--primary-terracotta); transition: width 0.3s ease; }
+        .navbar-light .navbar-nav .nav-link:hover:after, .navbar-light .navbar-nav .nav-link.active:after { width: 100%; }
+        .navbar-light .navbar-nav .nav-link:hover, .navbar-light .navbar-nav .nav-link.active { color: var(--primary-terracotta); }
+
+        /* --- Hero Section --- */
+        #hero { height: 100vh; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.pexels.com/photos/262945/pexels-photo-262945.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center; background-size: cover; animation: kenburns 20s ease-out infinite; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(59, 47, 47, 0.6); }
+        .hero-content { position: relative; z-index: 1; }
+        @keyframes kenburns { 0% { transform: scale(1.0); } 100% { transform: scale(1.1); } }
+        #hero h1 { font-size: 4.5rem; font-weight: 700; color: #fff; }
+        #hero p { font-size: 1.5rem; letter-spacing: 1px; color: rgba(251, 247, 240, 0.9); }
+
+        /* --- Modern Cards & Shadows --- */
+        .card-custom { background-color: var(--secondary-bg); border: 1px solid #EAE0D5; border-radius: var(--border-radius-soft); box-shadow: var(--shadow-light); transition: all 0.3s ease; }
+        .card-custom:hover { transform: translateY(-10px); box-shadow: var(--shadow-soft); }
+        
+        /* --- Daily Pairings Section --- */
+        .pairing-card { text-align: center; padding: 30px; display: flex; flex-direction: column; }
+        .pairing-card img { max-width: 180px; margin: 0 auto 20px auto; border-radius: 50%;}
+        .pairing-card .price { font-family: 'Nunito Sans', sans-serif; font-size: 2.5rem; color: var(--primary-terracotta); font-weight: 800; margin: 15px 0; }
+        .pairing-card .price sup { font-size: 1.2rem; }
+        .pairing-card .btn-custom-saffron { margin-top: auto; }
+
+        /* --- Gallery Section --- */
+        .gallery-item { overflow: hidden; border-radius: var(--border-radius-soft); position: relative; box-shadow: var(--shadow-light); }
+        .gallery-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 0.4s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(59, 47, 47, 0.6); display: flex; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.4s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-item .gallery-overlay i { color: #fff; font-size: 2.5rem; }
+        
+        /* --- Testimonials Section --- */
+        .testimonial-card { text-align: center; padding: 40px 30px; background: transparent; border-radius: var(--border-radius-soft); border: 1px solid #EAE0D5; }
+        .testimonial-card .icon i { font-size: 3rem; color: var(--primary-terracotta); opacity: 0.5; }
+        .testimonial-card blockquote { font-style: italic; font-size: 1.1rem; color: var(--text-muted-dark); margin: 20px 0; }
+        .testimonial-card .author { font-weight: 700; font-family: 'Poppins', serif; font-size: 1.1rem; color: var(--text-dark); }
+
+        /* --- FAQ & Hours Section --- */
+        .accordion-item { border-radius: var(--border-radius-soft) !important; }
+        .hours-block { padding: 40px; }
+        .hours-list li { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid rgba(59, 47, 47, 0.1); }
+        .hours-list li:last-child { border-bottom: none; }
+        .hours-list li span:first-child { font-weight: 600; color: var(--text-dark); }
+        .accordion-button:not(.collapsed) { color: var(--primary-terracotta); background-color: var(--secondary-bg); box-shadow: none; }
+        .accordion-button:focus { box-shadow: 0 0 0 0.25rem rgba(160, 82, 45, 0.2); }
+
+        /* --- Contact Section Map --- */
+        .map-container { position: relative; overflow: hidden; width: 100%; padding-top: 100%; border-radius: var(--border-radius-soft); }
+        .map-container iframe { position: absolute; top: 0; left: 0; bottom: 0; right: 0; width: 100%; height: 100%; border: 0; }
+        
+        /* --- UPDATED Back to Top Button --- */
+        #toTopBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none; /* Initially hidden */
+            display: flex; /* Use flexbox for centering */
+            align-items: center; /* Vertically center */
+            justify-content: center; /* Horizontally center */
+            background: var(--primary-terracotta);
+            color: white;
+            border: none;
+            border-radius: 50%; /* Make it a circle */
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 12px rgba(59, 47, 47, 0.2); /* Add a subtle shadow */
+            opacity: 0;
+            transition: opacity 0.4s, transform 0.4s, box-shadow 0.4s;
+            z-index: 1000;
+            font-size: 1.2rem; /* Make the arrow icon larger */
+        }
+        #toTopBtn.show { opacity: 1; display: flex; }
+        #toTopBtn:hover { 
+            background-color: #7c4021; 
+            transform: translateY(-5px); 
+            box-shadow: 0 6px 16px rgba(59, 47, 47, 0.3);
+        }
+        
+        /* --- Animation --- */
+        .reveal { opacity: 0; transform: translateY(80px); transition: all 1.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 767.98px) {
+            .section-padding { padding: 80px 0; }
+            .section-title h2 { font-size: 2.2rem; }
+            #hero h1 { font-size: 3rem; }
+            #hero p { font-size: 1.1rem; }
+
+            .horizontal-scroll-wrapper {
+                overflow-x: auto;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .horizontal-scroll-wrapper::-webkit-scrollbar { display: none; }
+            .horizontal-scroll-wrapper .row {
+                display: flex;
+                flex-wrap: nowrap;
+                margin: 0;
+                padding: 0.5rem 1rem;
+            }
+            .horizontal-scroll-wrapper .row > * {
+                flex-shrink: 0;
+                margin: 0 8px;
+                padding: 0;
+            }
+            .horizontal-scroll-wrapper .row > *:first-child { margin-left: 0; }
+            .horizontal-scroll-wrapper .row > *:last-child { margin-right: 0; }
+            #pairings .horizontal-scroll-wrapper .col-lg-4 { width: 80%; }
+            #gallery .horizontal-scroll-wrapper .col-lg-4 { width: 70%; }
+            #testimonials .horizontal-scroll-wrapper .col-lg-4 { width: 85%; }
+        }
+        @media (max-width: 992px) {
+            .navbar-nav .nav-item { text-align: center; }
+            .navbar-light .navbar-nav .nav-link { margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Guftagu Cafe</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Our Story</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pairings">Daily Pairings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-bg"></div><div class="hero-overlay"></div>
+        <div class="hero-content"><div class="container"><h1>Guftagu Cafe</h1><p class="mt-3">Where Conversations Brew</p><a href="#about" class="btn btn-custom-saffron mt-4">Discover Our Story</a></div></div>
+    </section>
+
+    <section id="about" class="section-padding reveal">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid shadow-lg" style="border-radius: var(--border-radius-soft);" alt="Cafe Interior"></div>
+                <div class="col-lg-6 mt-4 mt-lg-0 ps-lg-5">
+                    <div class="section-title text-start"><p class="subtitle">Welcome to Guftagu</p><h2>A Haven for Conversation</h2></div>
+                    <p class="text-muted-dark">In a world that rushes, Guftagu Cafe is a gentle pause. 'Guftagu', meaning conversation, is the essence of our existence. We are a sanctuary crafted for storytellers, thinkers, and dreamers—a place where the aroma of freshly brewed coffee blends with the warmth of shared moments.</p>
+                    <p class="text-muted-dark">Our beans are ethically sourced, our pastries are baked with love, and our doors are always open for those seeking comfort, connection, and a perfect cup of coffee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pairings" class="section-padding reveal">
+        <div class="container">
+            <div class="section-title text-center"><p class="subtitle">A Perfect Match</p><h2>Our Daily Pairings</h2></div>
+            <div class="horizontal-scroll-wrapper">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="pairing-card card-custom h-100">
+                            <img src="https://images.pexels.com/photos/262947/pexels-photo-262947.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Coffee and Croissant">
+                            <h3>Morning Delight</h3>
+                            <p class="text-muted-dark">Start your day with our classic French croissant, paired perfectly with a handcrafted cappuccino.</p>
+                            <div class="price"><sup>₹</sup>250</div>
+                            <a href="#contact" class="btn btn-custom-saffron">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="pairing-card card-custom h-100">
+                            <img src="https://images.pexels.com/photos/205961/pexels-photo-205961.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cake and Tea">
+                            <h3>Evening Indulgence</h3>
+                            <p class="text-muted-dark">Unwind with a slice of our decadent Belgian chocolate cake and a soothing cup of Earl Grey tea.</p>
+                            <div class="price"><sup>₹</sup>350</div>
+                            <a href="#contact" class="btn btn-custom-saffron">Order Now</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="pairing-card card-custom h-100">
+                            <img src="https://images.unsplash.com/photo-1619222232983-e7fa9e740068?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Iced Coffee and Snack">
+                            <h3>Afternoon Treat</h3>
+                            <p class="text-muted-dark">A refreshing Iced Americano served with a slice of our signature avocado toast.</p>
+                            <div class="price"><sup>₹</sup>300</div>
+                            <a href="#contact" class="btn btn-custom-saffron">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="section-padding reveal">
+        <div class="container">
+            <div class="section-title text-center"><p class="subtitle">Visual Stories</p><h2>Moments at Guftagu</h2></div>
+            <div class="horizontal-scroll-wrapper">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="Latte Art"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/1813466/pexels-photo-1813466.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="Cozy Cafe Corner"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="Barista at work"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/733767/pexels-photo-733767.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="Friends enjoying coffee"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/1684151/pexels-photo-1684151.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="Delicious pastry"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="gallery-item"><img src="https://images.pexels.com/photos/1235706/pexels-photo-1235706.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="img-fluid" alt="A good book and coffee"><div class="gallery-overlay"><i class="bi bi-search"></i></div></div></div>
+                </div>
+            </div>
+            <div class="text-center mt-5 pt-4"><h3>Share Your #GuftaguMoments</h3><p class="text-muted-dark fs-5 mb-4">We love seeing your moments. Tag us on Instagram to be featured!</p><a href="#" class="btn btn-custom-saffron"><i class="bi bi-instagram me-2"></i>Follow Our Journey</a></div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padding reveal" style="background-color: var(--secondary-bg);">
+        <div class="container">
+            <div class="section-title text-center">
+                <p class="subtitle">Words From Our Guests</p>
+                <h2>What People Are Saying</h2>
+            </div>
+            <div class="horizontal-scroll-wrapper">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6"><div class="testimonial-card h-100"><div class="icon"><i class="bi bi-quote"></i></div><blockquote>"The perfect escape from the city's hustle. The coffee is divine, and the ambiance is incredibly warm and inviting. Guftagu is my new favorite spot for reading and relaxing."</blockquote><p class="author">- Anjali Sharma</p></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="testimonial-card h-100"><div class="icon"><i class="bi bi-quote"></i></div><blockquote>"Came here for a conversation, and that's exactly what I found. The name 'Guftagu' truly fits. The staff is friendly, and their croissant is the best I've had in Delhi!"</blockquote><p class="author">- Rohan Gupta</p></div></div>
+                    <div class="col-lg-4 col-md-6"><div class="testimonial-card h-100"><div class="icon"><i class="bi bi-quote"></i></div><blockquote>"A hidden gem! Their attention to detail, from the decor to the latte art, is exceptional. It's not just a cafe; it's an experience. Highly recommend for a quiet afternoon."</blockquote><p class="author">- Priya Singh</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-padding reveal">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6"><h3 class="column-title mb-4"><i class="bi bi-clock-history me-2"></i>Our Timings</h3><div class="hours-block card-custom"><ul class="list-group list-group-flush hours-list"><li class="list-group-item"><span>Tuesday - Friday</span> <span>9:00 AM - 10:00 PM</span></li><li class="list-group-item"><span>Saturday - Sunday</span> <span>9:00 AM - 11:00 PM</span></li><li class="list-group-item"><span>Monday</span> <span>Closed</span></li></ul></div></div>
+                <div class="col-lg-6"><h3 class="column-title mb-4"><i class="bi bi-question-circle me-2"></i>Good to Know</h3><div class="accordion card-custom p-3" id="faqAccordion"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">Do you offer free Wi-Fi?</button></h2><div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted-dark">Yes, we offer complimentary high-speed Wi-Fi for all our guests. Feel free to work, study, or browse while you enjoy your coffee.</div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">Is there outdoor seating available?</button></h2><div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted-dark">We have a charming, quiet patio area for guests who prefer to enjoy their coffee outdoors. It's the perfect spot on a pleasant day.</div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">Do you have vegan options?</button></h2><div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body text-muted-dark">Absolutely. We offer a selection of vegan-friendly pastries and milk alternatives (Oat, Almond, Soy). Please ask our baristas.</div></div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding reveal">
+        <div class="container">
+            <div class="section-title text-center"><p class="subtitle">Connect With Us</p><h2>Visit or Send a Message</h2></div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.623415053164!2d77.23703941508139!3d28.58105948243851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce2e520311499%3A0x16f392264562084c!2sKhan%20Market!5e0!3m2!1sen!2sin!4v1663242042715!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6"><h4 class="mt-4 mt-lg-0">Send a note</h4><p class="text-muted-dark">For reservations or inquiries, please use the form below.</p><form action="#" class="row g-3 mt-3"><div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name" required></div><div class="col-md-6"><input type="email" class="form-control" placeholder="Your Email" required></div><div class="col-12"><textarea rows="5" class="form-control" placeholder="Your Message"></textarea></div><div class="col-12"><button type="submit" class="btn btn-custom-saffron w-100">Send Message</button></div></form></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="py-5" style="background-color: var(--text-dark); color: #adb5bd;">
+        <div class="container text-center"><h2 class="text-white">Guftagu Cafe</h2><p>123 Literary Lane, Hauz Khas Village, New Delhi 110016 (Example)</p><p class="mb-4">Call us at <a href="tel:+919876543210" style="color: var(--accent-saffron);">+91 98765 43210</a></p><div class="social-icons my-4"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-instagram"></i></a></div><p class="mb-0">© 2025 Guftagu Cafe. A place for conversations.</p></div>
+    </footer>
+    
+    <a href="#hero" id="toTopBtn" title="Go to top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.querySelector('.navbar');
+            const toTopBtn = document.getElementById('toTopBtn');
+            // Logic for showing/hiding navbar shadow and toTopBtn
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                if (window.scrollY > 300) {
+                    toTopBtn.classList.add('show');
+                } else {
+                    toTopBtn.classList.remove('show');
+                }
+            });
+
+            // Logic for revealing elements on scroll
+            function reveal() { 
+                let reveals = document.querySelectorAll(".reveal"); 
+                for (let i = 0; i < reveals.length; i++) { 
+                    let windowHeight = window.innerHeight; 
+                    let elementTop = reveals[i].getBoundingClientRect().top; 
+                    if (elementTop < windowHeight - 100) { 
+                        reveals[i].classList.add("active"); 
+                    } 
+                } 
+            }
+            window.addEventListener("scroll", reveal);
+            reveal(); // Also run on page load
+
+            // Logic for closing mobile navbar on link click
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const navCollapse = document.querySelector('.navbar-collapse');
+            
+            if (navCollapse) {
+                const bsCollapse = new bootstrap.Collapse(navCollapse, { toggle: false });
+                navLinks.forEach((link) => {
+                    link.addEventListener('click', () => {
+                        if (navCollapse.classList.contains('show')) {
+                            bsCollapse.hide();
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
